@@ -2,7 +2,7 @@
 
 > Unofficial TypeScript SDK for Papertrade (papertrade.xyz), the 1000x synthetic perps exchange on Hyperliquid's HyperEVM (chain 999), plus a read-only MCP server for AI assistants. Not affiliated with the Papertrade team. 1000x leverage can lose all margin within seconds; not financial advice.
 
-Install: `npm install papertrade-sdk viem`
+Install: `npm install github:nirholas/papertrade-sdk viem`
 MCP endpoint (Streamable HTTP, no auth, read-only): https://papertrade-sdk.pages.dev/mcp
 
 ## Docs (raw Markdown)
@@ -16,8 +16,9 @@ MCP endpoint (Streamable HTTP, no auth, read-only): https://papertrade-sdk.pages
 - [Self-hosting](https://papertrade-sdk.pages.dev/docs/self-hosting.md): Run this site, the MCP server and the API proxy on your own Cloudflare Pages project.
 - [Security and limits](https://papertrade-sdk.pages.dev/docs/security.md): What the MCP server and proxy can and cannot do, how untrusted data is treated, and the rate limits.
 - [FAQ](https://papertrade-sdk.pages.dev/docs/faq.md): Short answers about accuracy, signing, CORS, keys, rate limits and the relationship to Papertrade.
-- [Changelog](https://papertrade-sdk.pages.dev/docs/changelog.md): Release notes for papertrade-sdk and its site.
+- [Privacy](https://papertrade-sdk.pages.dev/docs/privacy.md): What data the hosted Papertrade MCP server and proxy receive, what they keep, and who else sees it.
 - [Protocol reference](https://papertrade-sdk.pages.dev/docs/protocol.md): Endpoints, SSE stream, EIP-712 schemas, intent ids, settlement math, staking and withdrawals, verified against mainnet.
+- [Changelog](https://papertrade-sdk.pages.dev/docs/changelog.md): Release notes for papertrade-sdk and its site.
 
 ## Agent discovery
 - [llms-full.txt](https://papertrade-sdk.pages.dev/llms-full.txt): every docs page inlined

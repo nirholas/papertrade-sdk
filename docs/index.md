@@ -13,7 +13,7 @@ order: 1
 
 | Piece | What it does |
 |---|---|
-| **SDK** (`npm install papertrade-sdk viem`) | A typed client for every public read endpoint, the live wallet stream, EIP-712 signing for every intent, deposit builders and settlement math. Works in Node 20+, browsers, Bun, Deno and Cloudflare Workers. |
+| **SDK** (`npm install github:nirholas/papertrade-sdk viem`) | A typed client for every public read endpoint, the live wallet stream, EIP-712 signing for every intent, deposit builders and settlement math. Works in Node 22.20+ or 24.5+, browsers, Bun, Deno and Cloudflare Workers. |
 | **Settlement math** | Liquidation prices, winning and losing closes, liquidations, the PAPER mint curve and staking rewards. Checked against mainnet: 205 of 205 live bust prices, 15 of 15 leaderboard wins, and `PaperStaking.pendingReward` to the wei. |
 | **MCP server** at `https://papertrade-sdk.pages.dev/mcp` | Seven read-only tools so any AI client can quote a position exactly, inspect a wallet, check protocol health and build unsigned EIP-712 payloads. See [MCP server](mcp). |
 | **Playground** on the [home page](/) | Run the SDK math in your browser against live prices and call every MCP tool from a console. |

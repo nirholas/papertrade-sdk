@@ -2,7 +2,7 @@
 
 > Unofficial TypeScript SDK for Papertrade (papertrade.xyz), the fully on-chain 1000x synthetic BTC/ETH perps exchange on Hyperliquid's HyperEVM (chain 999). It provides a read API client, a live wallet stream, EIP-712 intent signing (session keys, open, close, withdraw, PAPER staking), deposit builders and settlement math verified against mainnet.
 
-Install: `npm install papertrade-sdk viem`. API base: https://exchange.papertrade.xyz (no CORS, so browsers need a same-origin proxy). The exchange EIP-712 domain name is the literal string "String".
+Install: `npm install github:nirholas/papertrade-sdk viem`. API base: https://exchange.papertrade.xyz (no CORS, so browsers need a same-origin proxy). The exchange EIP-712 domain name is the literal string "String".
 
 ## Docs
 

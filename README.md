@@ -1,25 +1,21 @@
 # papertrade-sdk
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-0a8f5b?style=flat-square)](LICENSE)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://github.com/nirholas/papertrade-sdk)
 [![HyperEVM](https://img.shields.io/badge/HyperEVM-chain_999-0a8f5b?style=flat-square)](https://papertrade.xyz)
-[![GitHub stars](https://img.shields.io/github/stars/nirholas/papertrade-sdk?style=flat-square&color=0a8f5b)](https://github.com/nirholas/papertrade-sdk/stargazers)
-[![Last commit](https://img.shields.io/github/last-commit/nirholas/papertrade-sdk?style=flat-square&color=0a8f5b)](https://github.com/nirholas/papertrade-sdk/commits/main)
 [![MCP](https://img.shields.io/badge/MCP-streamable--http-0a8f5b?style=flat-square)](https://papertrade-sdk.pages.dev/docs/mcp)
-[![Docs](https://img.shields.io/badge/docs-papertrade--sdk.pages.dev-0a8f5b?style=flat-square)](https://papertrade-sdk.pages.dev/docs/)
 [![Unofficial](https://img.shields.io/badge/community-unofficial-lightgrey?style=flat-square)](#the-papertrade-toolkit)
 
 [Live playground](https://papertrade-sdk.pages.dev) · [Docs](https://papertrade-sdk.pages.dev/docs/) · [MCP](https://papertrade-sdk.pages.dev/mcp) · [llms.txt](https://papertrade-sdk.pages.dev/llms.txt) · [Issues](https://github.com/nirholas/papertrade-sdk/issues) · [Discussions](https://github.com/nirholas/papertrade-sdk/discussions) · [Papertrade](https://papertrade.xyz) · [Toolkit](#the-papertrade-toolkit)
 
-TypeScript SDK for [Papertrade](https://papertrade.xyz), the fully on-chain 1000x synthetic perps exchange on Hyperliquid's HyperEVM. It covers the public API, the live account stream, EIP-712 intent signing for trading, deposits, withdrawals and PAPER staking, plus settlement math checked against mainnet.
+papertrade-sdk is an unofficial TypeScript SDK and read-only MCP server for [Papertrade](https://papertrade.xyz), the fully on-chain 1000x synthetic perps exchange on Hyperliquid's HyperEVM. It covers the public API, the live account stream, EIP-712 intent signing for trading, deposits, withdrawals and PAPER staking, plus settlement math checked against mainnet. Positions use real USDC margin: this is not paper trading.
 
 > **Unofficial.** This is an independent community project, not affiliated with or endorsed by the Papertrade team. Trading at high leverage can lose your whole margin in seconds. Nothing here is financial advice.
 
 ```bash
-npm install papertrade-sdk viem
+npm install github:nirholas/papertrade-sdk viem
 ```
 
-Works in Node 20+, browsers, Bun, Deno and Cloudflare Workers. ESM and CommonJS. `viem` is a peer dependency.
+The package is not published to npm, so this installs it from GitHub and builds `dist/` on install (the `prepare` script runs `tsup`). Imports still use the name `papertrade-sdk`. The `engines` field is Node `^22.20.0 || >=24.5.0`. The code also runs in browsers, Bun, Deno and Cloudflare Workers, as ESM and CommonJS. `viem` is a peer dependency.
 
 ## MCP server and AI connectors
 
@@ -202,7 +198,7 @@ The site in `site/` is a Cloudflare Pages project. It bundles `site/app.ts` (the
 
 Docs: [official Papertrade docs](https://docs.papertrade.xyz), [protocol reference](docs/PROTOCOL.md), and for AI agents [AGENTS.md](AGENTS.md) and [llms.txt](llms.txt).
 
-Nine open-source building blocks for [Papertrade](https://papertrade.xyz), the fully on-chain 1000x perps exchange on Hyperliquid HyperEVM. Use them together or on their own.
+Ten open-source building blocks for [Papertrade](https://papertrade.xyz), the fully on-chain 1000x perps exchange on Hyperliquid HyperEVM. Use them together or on their own.
 
 | Project | What it does |
 |---|---|
@@ -216,6 +212,40 @@ Nine open-source building blocks for [Papertrade](https://papertrade.xyz), the f
 | [papertrade-alerts](https://github.com/nirholas/papertrade-alerts) | Know before the liquidation: Telegram, Discord and webhook alerts. |
 | [papertrade-copytrade](https://github.com/nirholas/papertrade-copytrade) | Guard-railed copy-trading CLI. Dry run by default. |
 | [papertrade-x402](https://github.com/nirholas/papertrade-x402) | Pay-per-call intelligence API for AI agents, paid in USDC on Solana or Base. |
+
+## FAQ
+
+### Is papertrade-sdk official?
+
+No. It is an independent community project, not affiliated with or endorsed by the Papertrade team. Vulnerabilities in the Papertrade protocol itself go to the Papertrade team, not here (see [SECURITY.md](SECURITY.md)).
+
+### Is this paper trading or a simulator?
+
+No. Papertrade is a live on-chain exchange on HyperEVM (chain 999) and the SDK signs intents for real USDC margin. `PAPER` is the protocol's own token, which is minted on realized losses and can be staked. The read-only MCP server and the estimators (`estimateClose`, `liquidationPriceRaw`, `paperMintRate`) never move funds.
+
+### How do I install it? Is it on npm?
+
+It is not on npm. Run `npm install github:nirholas/papertrade-sdk viem`, which builds `dist/` on install, then `import { PapertradeClient } from 'papertrade-sdk'`. To work on the SDK itself, clone the repo and run `npm install` and `npm test`.
+
+### Can an AI assistant trade through the MCP server?
+
+No. The hosted server at `https://papertrade-sdk.pages.dev/mcp` has seven read-only tools. It quotes positions, reads markets and wallets, and returns unsigned EIP-712 payloads, but it holds no keys and never submits anything. To place a trade, an agent uses the SDK's `PapertradeTrader` with a session key, after the user confirms the exact `summary`.
+
+### Can a session key withdraw my funds?
+
+No. A session key, registered once by the wallet, can sign opens, closes and cancels. Only the wallet itself can withdraw, stake, unstake or claim.
+
+### Why do I get CORS errors in the browser?
+
+`exchange.papertrade.xyz` sends no CORS headers. Run a same-origin proxy and pass it as `baseUrl`; a Cloudflare Pages Function that does this is in [site/functions/api/papertrade/[[path]].ts](site/functions/api/papertrade/[[path]].ts).
+
+### Why is the EIP-712 domain name the string `String`?
+
+That is the name the deployed exchange contract uses, and a mainnet signature only verifies under it. `test/typed-data.test.ts` proves it, so do not change it.
+
+### How accurate is the settlement math?
+
+The tests replay recorded mainnet data: liquidation prices match 205 of 205 live positions, `estimateClose` reproduces 15 of 15 leaderboard wins plus a loss and a liquidation, and staking rewards match `PaperStaking.pendingReward` to the wei. `npm run test:live` re-checks it against production.
 
 ## Contributing and support
 

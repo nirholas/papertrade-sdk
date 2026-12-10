@@ -37,8 +37,9 @@
 <a href="/docs/self-hosting">Self-hosting</a>
 <a href="/docs/security">Security and limits</a>
 <a href="/docs/faq">FAQ</a>
-<a href="/docs/changelog">Changelog</a>
+<a href="/docs/privacy">Privacy</a>
 <a href="/docs/protocol">Protocol reference</a>
+<a href="/docs/changelog">Changelog</a>
 <div class="ext"><h2>Links</h2>
 <a href="/">Playground</a>
 <a href="https://github.com/nirholas/papertrade-sdk">GitHub</a>
@@ -48,9 +49,9 @@
 <main id="content">
 <h1>Quickstart</h1>
 <h2 id="install">Install<a class="anchor" href="#install" aria-label="Link to this section">#</a></h2>
-<pre><code class="language-bash">npm install papertrade-sdk viem
+<pre><code class="language-bash">npm install github:nirholas/papertrade-sdk viem
 </code></pre>
-<p><code>viem</code> is a peer dependency. Node 20 or newer is required for the global <code>fetch</code> and <code>AbortSignal.any</code>.</p>
+<p><code>viem</code> is a peer dependency. The package is not on npm yet, so this installs it from GitHub and builds it on install. <code>package.json</code> declares Node <code>^22.20.0 || &gt;=24.5.0</code>; the code itself needs the global <code>fetch</code> and <code>AbortSignal.any</code>.</p>
 <h2 id="read-the-market">Read the market<a class="anchor" href="#read-the-market" aria-label="Link to this section">#</a></h2>
 <pre><code class="language-ts">import { PapertradeClient, paperMintRate, wadToNumber } from &#39;papertrade-sdk&#39;;
 

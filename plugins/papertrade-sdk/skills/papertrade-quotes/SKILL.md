@@ -31,7 +31,7 @@ Call `papertrade_estimate_position` with `{"market":"BTC","side":"long","marginU
 
 ## SDK
 
-The package is not on npm. Clone https://github.com/nirholas/papertrade-sdk, then `npm install` and `npm run build` (tsup). `viem` is a peer dependency, Node 20+.
+The package is not on npm. Clone https://github.com/nirholas/papertrade-sdk, then `npm install` and `npm run build` (tsup). `viem` is a peer dependency. Node `^22.20.0 || >=24.5.0` (the `engines` range). To use it from another project without cloning: `npm install github:nirholas/papertrade-sdk viem`.
 
 ```ts
 import { PapertradeClient, estimateClose, liquidationPriceRaw, priceToRaw, usdToWad } from 'papertrade-sdk';

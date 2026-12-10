@@ -5,10 +5,10 @@ Source: https://papertrade-sdk.pages.dev/docs/quickstart
 ## Install
 
 ```bash
-npm install papertrade-sdk viem
+npm install github:nirholas/papertrade-sdk viem
 ```
 
-`viem` is a peer dependency. Node 20 or newer is required for the global `fetch` and `AbortSignal.any`.
+`viem` is a peer dependency. The package is not on npm yet, so this installs it from GitHub and builds it on install. `package.json` declares Node `^22.20.0 || >=24.5.0`; the code itself needs the global `fetch` and `AbortSignal.any`.
 
 ## Read the market
 

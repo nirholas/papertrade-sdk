@@ -221,7 +221,7 @@ export async function buildDocs() {
 
 > Unofficial TypeScript SDK for Papertrade (papertrade.xyz), the 1000x synthetic perps exchange on Hyperliquid's HyperEVM (chain 999), plus a read-only MCP server for AI assistants. Not affiliated with the Papertrade team. 1000x leverage can lose all margin within seconds; not financial advice.
 
-Install: \`npm install papertrade-sdk viem\`
+Install: \`npm install github:nirholas/papertrade-sdk viem\`
 MCP endpoint (Streamable HTTP, no auth, read-only): ${SITE_URL}/mcp
 
 ## Docs (raw Markdown)

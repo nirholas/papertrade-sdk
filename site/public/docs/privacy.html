@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | papertrade-sdk docs</title>
+<meta name="description" content="What data the hosted Papertrade MCP server and proxy receive, what they keep, and who else sees it.">
+<link rel="canonical" href="https://papertrade-sdk.pages.dev/docs/privacy">
+<link rel="alternate" type="text/markdown" href="https://papertrade-sdk.pages.dev/docs/privacy.md">
+<link rel="mcp-server" href="https://papertrade-sdk.pages.dev/mcp">
+<meta name="color-scheme" content="dark light">
+<meta property="og:title" content="Privacy | papertrade-sdk docs">
+<meta property="og:description" content="What data the hosted Papertrade MCP server and proxy receive, what they keep, and who else sees it.">
+<meta property="og:url" content="https://papertrade-sdk.pages.dev/docs/privacy">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="/docs/docs.css">
+<script src="/docs/theme.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Privacy","description":"What data the hosted Papertrade MCP server and proxy receive, what they keep, and who else sees it.","url":"https://papertrade-sdk.pages.dev/docs/privacy","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"papertrade-sdk","url":"https://papertrade-sdk.pages.dev"}}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar">
+<button class="menu" id="menu" type="button" aria-controls="side" aria-expanded="false">Menu</button>
+<a class="brand" href="/">papertrade-sdk <span>docs</span></a>
+<div class="search"><input id="q" type="search" placeholder="Search docs (press /)" aria-label="Search docs" autocomplete="off"><div id="results" hidden></div></div>
+<button class="icon-btn" id="theme" type="button" aria-label="Toggle light and dark theme">Theme</button>
+</header>
+<div class="layout">
+<aside class="side" id="side" data-open="false"><nav aria-label="Docs"><h2>Documentation</h2>
+<a href="/docs/">Overview</a>
+<a href="/docs/quickstart">Quickstart</a>
+<a href="/docs/concepts">Concepts</a>
+<a href="/docs/reference">SDK reference</a>
+<a href="/docs/mcp">MCP server</a>
+<a href="/docs/connect">Connect your AI</a>
+<a href="/docs/discovery">Agent discovery</a>
+<a href="/docs/self-hosting">Self-hosting</a>
+<a href="/docs/security">Security and limits</a>
+<a href="/docs/faq">FAQ</a>
+<a href="/docs/privacy" aria-current="page">Privacy</a>
+<a href="/docs/protocol">Protocol reference</a>
+<a href="/docs/changelog">Changelog</a>
+<div class="ext"><h2>Links</h2>
+<a href="/">Playground</a>
+<a href="https://github.com/nirholas/papertrade-sdk">GitHub</a>
+<a href="/llms.txt">llms.txt</a>
+<a href="/mcp">MCP endpoint</a>
+<a href="https://papertrade-os.pages.dev/?open=sdk">Open in Papertrade OS</a></div></nav></aside>
+<main id="content">
+<h1>Privacy</h1>
+<p>This page covers the hosted MCP server at <code>https://papertrade-sdk.pages.dev/mcp</code> and the same-origin proxy under <code>/api/papertrade</code>. The SDK itself runs in your process and sends nothing to this project.</p>
+<h2 id="what-the-server-receives">What the server receives<a class="anchor" href="#what-the-server-receives" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The JSON-RPC request you send: the tool name and its arguments (for example a market symbol, a margin amount, or a public wallet address for <code>papertrade_wallet_positions</code>).</li>
+<li>Your client IP address, which Cloudflare supplies in the <code>cf-connecting-ip</code> header.</li>
+</ul>
+<h2 id="what-it-does-with-it">What it does with it<a class="anchor" href="#what-it-does-with-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The IP address is used only as the key of an in-memory rate limiter (60 tool calls per minute). It is not written to a database, file or log by this project&#39;s code and is lost when the isolate restarts.</li>
+<li>Tool arguments are used to call the public Papertrade API (<code>exchange.papertrade.xyz</code>) or to run local math, and the result is returned to you. Responses are sent with <code>cache-control: no-store</code>.</li>
+<li>There are no accounts, no cookies and no analytics, and the server never holds or receives private keys. Tools that touch intents return unsigned typed data only.</li>
+</ul>
+<h2 id="who-else-sees-it">Who else sees it<a class="anchor" href="#who-else-sees-it" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Cloudflare hosts the site and processes requests under its own terms and logging.</li>
+<li>Wallet addresses and market queries are forwarded to Papertrade&#39;s public API, which applies its own policies.</li>
+</ul>
+<p>Wallet positions are public on-chain data. Do not put secrets in tool arguments.</p>
+<p>Questions or removal requests: open an issue at <a href="https://github.com/nirholas/papertrade-sdk/issues">https://github.com/nirholas/papertrade-sdk/issues</a>.</p>
+
+<nav class="pager" aria-label="Pagination"><a class="prev" href="/docs/faq"><small>Previous</small>FAQ</a><a class="next" href="/docs/protocol"><small>Next</small>Protocol reference</a></nav>
+<p class="meta">Raw Markdown: <a href="/docs/privacy.md">/docs/privacy.md</a></p>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><a class="l2" href="#what-the-server-receives">What the server receives</a><a class="l2" href="#what-it-does-with-it">What it does with it</a><a class="l2" href="#who-else-sees-it">Who else sees it</a></nav>
+</div>
+<footer class="foot">Unofficial community project, not affiliated with Papertrade. 1000x leverage can lose your entire margin within seconds. Not financial advice. Apache-2.0.</footer>
+<script src="/docs/docs.js" defer></script>
+</body>
+</html>

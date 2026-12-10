@@ -2,7 +2,7 @@
 
 > Unofficial TypeScript SDK for Papertrade (papertrade.xyz), the 1000x synthetic perps exchange on Hyperliquid's HyperEVM (chain 999), plus a read-only MCP server for AI assistants. Not affiliated with the Papertrade team. 1000x leverage can lose all margin within seconds; not financial advice.
 
-Install: `npm install papertrade-sdk viem`
+Install: `npm install github:nirholas/papertrade-sdk viem`
 MCP endpoint (Streamable HTTP, no auth, read-only): https://papertrade-sdk.pages.dev/mcp
 
 ## Docs (raw Markdown)
@@ -16,8 +16,9 @@ MCP endpoint (Streamable HTTP, no auth, read-only): https://papertrade-sdk.pages
 - [Self-hosting](https://papertrade-sdk.pages.dev/docs/self-hosting.md): Run this site, the MCP server and the API proxy on your own Cloudflare Pages project.
 - [Security and limits](https://papertrade-sdk.pages.dev/docs/security.md): What the MCP server and proxy can and cannot do, how untrusted data is treated, and the rate limits.
 - [FAQ](https://papertrade-sdk.pages.dev/docs/faq.md): Short answers about accuracy, signing, CORS, keys, rate limits and the relationship to Papertrade.
-- [Changelog](https://papertrade-sdk.pages.dev/docs/changelog.md): Release notes for papertrade-sdk and its site.
+- [Privacy](https://papertrade-sdk.pages.dev/docs/privacy.md): What data the hosted Papertrade MCP server and proxy receive, what they keep, and who else sees it.
 - [Protocol reference](https://papertrade-sdk.pages.dev/docs/protocol.md): Endpoints, SSE stream, EIP-712 schemas, intent ids, settlement math, staking and withdrawals, verified against mainnet.
+- [Changelog](https://papertrade-sdk.pages.dev/docs/changelog.md): Release notes for papertrade-sdk and its site.
 
 ## Agent discovery
 - [llms-full.txt](https://papertrade-sdk.pages.dev/llms-full.txt): every docs page inlined
@@ -65,7 +66,7 @@ Source: https://papertrade-sdk.pages.dev/docs/
 
 | Piece | What it does |
 |---|---|
-| **SDK** (`npm install papertrade-sdk viem`) | A typed client for every public read endpoint, the live wallet stream, EIP-712 signing for every intent, deposit builders and settlement math. Works in Node 20+, browsers, Bun, Deno and Cloudflare Workers. |
+| **SDK** (`npm install github:nirholas/papertrade-sdk viem`) | A typed client for every public read endpoint, the live wallet stream, EIP-712 signing for every intent, deposit builders and settlement math. Works in Node 22.20+ or 24.5+, browsers, Bun, Deno and Cloudflare Workers. |
 | **Settlement math** | Liquidation prices, winning and losing closes, liquidations, the PAPER mint curve and staking rewards. Checked against mainnet: 205 of 205 live bust prices, 15 of 15 leaderboard wins, and `PaperStaking.pendingReward` to the wei. |
 | **MCP server** at `https://papertrade-sdk.pages.dev/mcp` | Seven read-only tools so any AI client can quote a position exactly, inspect a wallet, check protocol health and build unsigned EIP-712 payloads. See [MCP server](mcp). |
 | **Playground** on the [home page](/) | Run the SDK math in your browser against live prices and call every MCP tool from a console. |
@@ -100,10 +101,10 @@ Source: https://papertrade-sdk.pages.dev/docs/quickstart
 ## Install
 
 ```bash
-npm install papertrade-sdk viem
+npm install github:nirholas/papertrade-sdk viem
 ```
 
-`viem` is a peer dependency. Node 20 or newer is required for the global `fetch` and `AbortSignal.any`.
+`viem` is a peer dependency. The package is not on npm yet, so this installs it from GitHub and builds it on install. `package.json` declares Node `^22.20.0 || >=24.5.0`; the code itself needs the global `fetch` and `AbortSignal.any`.
 
 ## Read the market
 
@@ -1306,19 +1307,31 @@ Source: https://papertrade-sdk.pages.dev/docs/faq
 
 ---
 
-# Changelog
+# Privacy
 
-Source: https://papertrade-sdk.pages.dev/docs/changelog
+Source: https://papertrade-sdk.pages.dev/docs/privacy
 
-## Unreleased
+This page covers the hosted MCP server at `https://papertrade-sdk.pages.dev/mcp` and the same-origin proxy under `/api/papertrade`. The SDK itself runs in your process and sends nothing to this project.
 
-- Hosted MCP server at `/mcp` with seven read-only tools.
-- Docs site, `llms-full.txt`, OpenAPI, MCP server card, A2A agent card and API catalog.
-- Playground with a live estimator and an MCP console.
+## What the server receives
 
-## 0.1.0 (2026-10-10)
+- The JSON-RPC request you send: the tool name and its arguments (for example a market symbol, a margin amount, or a public wallet address for `papertrade_wallet_positions`).
+- Your client IP address, which Cloudflare supplies in the `cf-connecting-ip` header.
 
-First release: the read client, the live wallet stream, EIP-712 signing for every intent, deposit builders and mainnet-verified settlement math. The full history is in [CHANGELOG.md](https://github.com/nirholas/papertrade-sdk/blob/main/CHANGELOG.md).
+## What it does with it
+
+- The IP address is used only as the key of an in-memory rate limiter (60 tool calls per minute). It is not written to a database, file or log by this project's code and is lost when the isolate restarts.
+- Tool arguments are used to call the public Papertrade API (`exchange.papertrade.xyz`) or to run local math, and the result is returned to you. Responses are sent with `cache-control: no-store`.
+- There are no accounts, no cookies and no analytics, and the server never holds or receives private keys. Tools that touch intents return unsigned typed data only.
+
+## Who else sees it
+
+- Cloudflare hosts the site and processes requests under its own terms and logging.
+- Wallet addresses and market queries are forwarded to Papertrade's public API, which applies its own policies.
+
+Wallet positions are public on-chain data. Do not put secrets in tool arguments.
+
+Questions or removal requests: open an issue at https://github.com/nirholas/papertrade-sdk/issues.
 
 
 ---
@@ -1685,4 +1698,21 @@ Other codes:
 - `rate_limited` (HTTP 429, honor `Retry-After`)
 
 `PapertradeApiError` maps all of them to plain-language messages.
+
+
+---
+
+# Changelog
+
+Source: https://papertrade-sdk.pages.dev/docs/changelog
+
+## Unreleased
+
+- Hosted MCP server at `/mcp` with seven read-only tools.
+- Docs site, `llms-full.txt`, OpenAPI, MCP server card, A2A agent card and API catalog.
+- Playground with a live estimator and an MCP console.
+
+## 0.1.0 (2026-10-10)
+
+First release: the read client, the live wallet stream, EIP-712 signing for every intent, deposit builders and mainnet-verified settlement math. The full history is in [CHANGELOG.md](https://github.com/nirholas/papertrade-sdk/blob/main/CHANGELOG.md).
 
